@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Veritas AI</h1>
+      <p class="tagline">Autonomous UI & UX Auditor</p>
+    </header>
+
+    <div class="config-section">
+      <h2>Audit Scope</h2>
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="visual" value="visual" checked>
+          <span>Visual</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="functional" value="functional" checked>
+          <span>Functional</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="accessibility" value="accessibility" checked>
+          <span>Accessibility</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="status-section" id="statusSection">
+      <div class="status-message" id="statusMessage"></div>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="action-section">
+      <button id="startAuditBtn" class="primary-btn">Start Audit</button>
+      <button id="cancelAuditBtn" class="secondary-btn hidden">Cancel Audit</button>
+    </div>
+
+    <div class="error-section hidden" id="errorSection">
+      <div class="error-message" id="errorMessage"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas AI - Audit Report</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <div class="report-container" id="reportContainer">
+    <header class="report-header">
+      <div class="header-content">
+        <h1>Veritas AI Audit Report</h1>
+        <div class="header-meta">
+          <span class="meta-item" id="reportUrl"></span>
+          <span class="meta-item" id="reportDate"></span>
+        </div>
+      </div>
+      <button id="downloadPdfBtn" class="download-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download as PDF
+      </button>
+    </header>
+
+    <div class="loading-state" id="loadingState">
+      <div class="spinner"></div>
+      <p>Loading audit results...</p>
+    </div>
+
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">OK</div>
+      <h2>Perfect Health</h2>
+      <p>No issues detected! Your page appears to be in excellent shape.</p>
+    </div>
+
+    <div class="report-content hidden" id="reportContent">
+      <!-- Summary Cards -->
+      <section class="summary-section">
+        <div class="summary-card critical">
+          <div class="card-icon">!</div>
+          <div class="card-content">
+            <h3 class="card-value" id="criticalCount">0</h3>
+            <p class="card-label">Critical Issues</p>
+          </div>
+        </div>
+        <div class="summary-card warning">
+          <div class="card-icon">~</div>
+          <div class="card-content">
+            <h3 class="card-value" id="warningCount">0</h3>
+            <p class="card-label">Warnings</p>
+          </div>
+        </div>
+        <div class="summary-card info">
+          <div class="card-icon">i</div>
+          <div class="card-content">
+            <h3 class="card-value" id="suggestionCount">0</h3>
+            <p class="card-label">Suggestions</p>
+          </div>
+        </div>
+        <div class="summary-card success">
+          <div class="card-icon">+</div>
+          <div class="card-content">
+            <h3 class="card-value" id="passedCount">0</h3>
+            <p class="card-label">Passed Checks</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit Scope -->
+      <section class="scope-section">
+        <h2>Audit Scope</h2>
+        <div class="scope-badges" id="scopeBadges"></div>
+      </section>
+
+      <!-- Bugs Found -->
+      <section class="findings-section" id="bugsSection">
+        <h2>Bugs & Issues Found</h2>
+        <div class="findings-list" id="bugsList"></div>
+      </section>
+
+      <!-- UX Suggestions -->
+      <section class="findings-section" id="suggestionsSection">
+        <h2>UX Improvement Suggestions</h2>
+        <div class="findings-list" id="suggestionsList"></div>
+      </section>
+
+      <!-- Accessibility Report -->
+      <section class="findings-section" id="accessibilitySection">
+        <h2>Accessibility Analysis</h2>
+        <div class="findings-list" id="accessibilityList"></div>
+      </section>
+
+      <!-- Visual Issues -->
+      <section class="findings-section" id="visualSection">
+        <h2>Visual & Layout Issues</h2>
+        <div class="findings-list" id="visualList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

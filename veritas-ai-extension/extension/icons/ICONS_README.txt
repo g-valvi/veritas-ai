@@ -1,0 +1,1 @@
+This directory would contain icon16.png, icon32.png, icon48.png, and icon128.png generated from the SVG file. For development, you can use online tools like https://realfavicongenerator.net or create placeholder images. 
